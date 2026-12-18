@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.tools/
+.bin/
+.idea/
+.vscode/
+.DS_Store
+*.test
+coverage.*
+*.prof
+*.log

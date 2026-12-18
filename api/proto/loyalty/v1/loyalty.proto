@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package loyalty.v1;
+
+option go_package = "github.com/desper1do/go-crutch/gen/go/loyalty/v1;loyaltyv1";
+
+message GetBalanceRequest {
+  string customer_id = 1;
+}
+
+message GetBalanceResponse {
+  int64 total_points = 1;
+  int64 reserved_points = 2;
+  int64 available_points = 3;
+}
+
+message CalculateLoyaltyRequest {
+  string customer_id = 1;
+  int64 order_amount_kopecks = 2;
+  int64 requested_points = 3;
+}
+
+message CalculateLoyaltyResponse {
+  int64 max_redeemable_points = 1;
+  int64 applied_points = 2;
+  int64 cash_amount_kopecks = 3;
+  int64 expected_accrual_points = 4;
+}
+
+message ReserveRequest {
+  string operation_id = 1;
+  string order_id = 2;
+  string customer_id = 3;
+  int64 requested_points = 4;
+  int64 order_amount_kopecks = 5;
+}
+
+message ReserveResponse {
+  int64 reserved_points = 1;
+}
+
+message CommitRequest {
+  string operation_id = 1;
+  string order_id = 2;
+  string customer_id = 3;
+  int64 cash_amount_kopecks = 4;
+  int64 reserved_points = 5;
+}
+
+message CommitResponse {
+  int64 spent_points = 1;
+  int64 accrued_points = 2;
+}
+
+message ReleaseRequest {
+  string operation_id = 1;
+  string order_id = 2;
+  string customer_id = 3;
+}
+
+message ReleaseResponse {
+  int64 released_points = 1;
+}
+
+message ForecastItem {
+  string product_id = 1;
+  int64 price_kopecks = 2;
+  string category = 3;
+}
+
+message AccrualForecast {
+  string product_id = 1;
+  int64 expected_accrual_points = 2;
+}
+
+message GetAccrualForecastsRequest {
+  repeated ForecastItem items = 1;
+}
+
+message GetAccrualForecastsResponse {
+  repeated AccrualForecast forecasts = 1;
+}
+
+service LoyaltyService {
+  rpc GetBalance(GetBalanceRequest) returns (GetBalanceResponse);
+  rpc CalculateLoyalty(CalculateLoyaltyRequest) returns (CalculateLoyaltyResponse);
+  rpc GetAccrualForecasts(GetAccrualForecastsRequest) returns (GetAccrualForecastsResponse);
+  rpc Reserve(ReserveRequest) returns (ReserveResponse);
+  rpc Commit(CommitRequest) returns (CommitResponse);
+  rpc Release(ReleaseRequest) returns (ReleaseResponse);
+}

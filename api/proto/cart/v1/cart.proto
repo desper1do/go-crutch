@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package cart.v1;
+
+option go_package = "github.com/desper1do/go-crutch/gen/go/cart/v1;cartv1";
+
+message CartItem {
+  string product_id = 1;
+  int64 quantity = 2;
+}
+
+message GetCartRequest {
+  string customer_id = 1;
+}
+
+message GetCartResponse {
+  string customer_id = 1;
+  int64 cart_version = 2;
+  repeated CartItem items = 3;
+}
+
+service CartService {
+  rpc GetCart(GetCartRequest) returns (GetCartResponse);
+}

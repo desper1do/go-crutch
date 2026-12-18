@@ -1,0 +1,14 @@
+**
+!go.mod
+!go.sum
+!gen/
+!gen/**
+!internal/
+!internal/**
+!services/
+!services/**
+!cmd/
+!cmd/**
+**/*_test.go
+**/.env*
+**/*.md

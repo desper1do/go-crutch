@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package catalog.v1;
+
+option go_package = "github.com/desper1do/go-crutch/gen/go/catalog/v1;catalogv1";
+
+message Product {
+  string product_id = 1;
+  string name = 2;
+  string category = 3;
+  int64 price_kopecks = 4;
+  int64 expected_accrual_points = 5;
+}
+
+message GetProductsRequest {
+  repeated string product_ids = 1;
+}
+
+message GetProductsResponse {
+  repeated Product products = 1;
+}
+
+service CatalogService {
+  rpc GetProducts(GetProductsRequest) returns (GetProductsResponse);
+}
